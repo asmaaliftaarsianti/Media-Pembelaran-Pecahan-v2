@@ -1,0 +1,715 @@
+<!DOCTYPE html>
+
+<html lang="id">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Petualangan Pecahan - Kelas IV SD</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka+One&family=Quicksand:wght@500;700&display=swap" rel="stylesheet">
+
+    <style>
+
+        :root {
+
+            --primary: #FF6B6B;
+
+            --secondary: #4ECDC4;
+
+            --accent: #FFE66D;
+
+            --dark: #2F2325;
+
+            --white: #FFFFFF;
+
+        }
+
+
+
+        body {
+
+            font-family: 'Quicksand', sans-serif;
+
+            background: #e0f7fa;
+
+            margin: 0; padding: 0;
+
+            overflow-x: hidden;
+
+        }
+
+
+
+        /* --- LAYAR LANDING --- */
+
+        #landing-page {
+
+            height: 100vh;
+
+            display: flex;
+
+            flex-direction: column;
+
+            justify-content: center;
+
+            align-items: center;
+
+            background: radial-gradient(circle, #fff9c4, #ffe082);
+
+            text-align: center;
+
+        }
+
+
+
+        .floating-pizza {
+
+            width: 150px; animation: float 3s ease-in-out infinite;
+
+        }
+
+
+
+        @keyframes float {
+
+            0%, 100% { transform: translateY(0) rotate(0); }
+
+            50% { transform: translateY(-20px) rotate(10deg); }
+
+        }
+
+
+
+        .btn-start {
+
+            padding: 20px 50px;
+
+            font-size: 24px;
+
+            background: var(--primary);
+
+            color: white;
+
+            border: none;
+
+            border-radius: 50px;
+
+            cursor: pointer;
+
+            font-family: 'Fredoka One', cursive;
+
+            box-shadow: 0 10px 0 #d64545;
+
+            transition: 0.2s;
+
+            margin-top: 30px;
+
+        }
+
+
+
+        .btn-start:hover { transform: scale(1.1); }
+
+        .btn-start:active { transform: translateY(5px); box-shadow: 0 5px 0 #d64545; }
+
+
+
+        /* --- MENU UTAMA --- */
+
+        #main-menu {
+
+            display: none;
+
+            height: 100vh;
+
+            padding: 20px;
+
+            text-align: center;
+
+        }
+
+
+
+        .menu-grid {
+
+            display: grid;
+
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+
+            gap: 20px;
+
+            max-width: 900px;
+
+            margin: 50px auto;
+
+        }
+
+
+
+        .menu-card {
+
+            background: white;
+
+            padding: 30px;
+
+            border-radius: 30px;
+
+            border: 4px solid var(--dark);
+
+            cursor: pointer;
+
+            transition: 0.3s;
+
+        }
+
+
+
+        .menu-card:hover { transform: translateY(-10px); background: var(--accent); }
+
+
+
+        /* --- CONTAINER KONTEN --- */
+
+        .content-section {
+
+            display: none;
+
+            max-width: 800px;
+
+            margin: 20px auto;
+
+            background: white;
+
+            padding: 30px;
+
+            border-radius: 30px;
+
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+
+        }
+
+
+
+        .btn-back {
+
+            background: #95a5a6;
+
+            color: white;
+
+            padding: 10px 20px;
+
+            border-radius: 20px;
+
+            border: none;
+
+            cursor: pointer;
+
+            margin-bottom: 20px;
+
+        }
+
+
+
+        /* --- MATERI --- */
+
+        .materi-visual {
+
+            display: flex;
+
+            justify-content: space-around;
+
+            flex-wrap: wrap;
+
+            margin: 20px 0;
+
+        }
+
+
+
+        .pizza-box {
+
+            text-align: center;
+
+            background: #fff9e6;
+
+            padding: 15px;
+
+            border-radius: 20px;
+
+            border: 2px solid #ffcc80;
+
+            width: 180px;
+
+        }
+
+
+
+        /* --- GAME & KUIS --- */
+
+        .option-btn {
+
+            display: block;
+
+            width: 100%;
+
+            padding: 15px;
+
+            margin: 10px 0;
+
+            border: 2px solid #ddd;
+
+            border-radius: 15px;
+
+            background: white;
+
+            font-size: 18px;
+
+            cursor: pointer;
+
+            transition: 0.2s;
+
+        }
+
+
+
+        .option-btn:hover { background: #e0f2fe; }
+
+        .correct { background: #c3e6cb !important; }
+
+        .wrong { background: #f8d7da !important; }
+
+
+
+        .game-display {
+
+            display: flex;
+
+            justify-content: center;
+
+            gap: 30px;
+
+            margin: 30px 0;
+
+        }
+
+
+
+        #progress-bar {
+
+            width: 100%; height: 10px; background: #eee; border-radius: 5px; margin-bottom: 20px;
+
+        }
+
+        #progress-fill {
+
+            width: 0%; height: 100%; background: var(--secondary); border-radius: 5px; transition: 0.3s;
+
+        }
+
+
+
+    </style>
+
+</head>
+
+<body>
+
+
+
+    <div id="landing-page">
+
+        <div class="floating-pizza">
+
+            <svg viewBox="0 0 100 100">
+
+                <circle cx="50" cy="50" r="45" fill="#f4a460" stroke="#333" stroke-width="2"/>
+
+                <path d="M 50 50 L 50 5 A 45 45 0 0 1 95 50 Z" fill="#ff6347"/>
+
+                <circle cx="65" cy="30" r="3" fill="#ffd700"/>
+
+            </svg>
+
+        </div>
+
+        <h1 style="font-family:'Fredoka One'; font-size: 50px; color: var(--primary);">DUNIA PECAHAN</h1>
+
+        <p style="font-size: 20px;">Belajar membandingkan pecahan jadi seru!</p>
+
+        <button class="btn-start" onclick="goToMenu()">MULAI PETUALANGAN!</button>
+
+    </div>
+
+
+
+    <div id="main-menu">
+
+        <h1 style="font-family:'Fredoka One'; color: var(--primary);">PILIH MISIMU</h1>
+
+        <div class="menu-grid">
+
+            <div class="menu-card" onclick="showSection('materi')">
+
+                <h2 style="font-size: 40px;">📖</h2>
+
+                <h3>MATERI</h3>
+
+                <p>Belajar konsep pecahan satuan.</p>
+
+            </div>
+
+            <div class="menu-card" onclick="showSection('game')">
+
+                <h2 style="font-size: 40px;">🎮</h2>
+
+                <h3>GAMES</h3>
+
+                <p>Bermain tebak potongan pizza.</p>
+
+            </div>
+
+            <div class="menu-card" onclick="showSection('kuis')">
+
+                <h2 style="font-size: 40px;">✏️</h2>
+
+                <h3>KUIS</h3>
+
+                <p>Uji kemampuanmu (10 Soal).</p>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+
+    <div id="section-materi" class="content-section">
+
+        <button class="btn-back" onclick="goToMenu()">⬅ Kembali</button>
+
+        <h2>Apa itu Pecahan Satuan?</h2>
+
+        <p>Pecahan satuan adalah pecahan yang pembilangnya (angka atas) adalah <b>1</b>. Penyebutnya (angka bawah) menunjukkan berapa banyak potongan dalam 1 benda utuh.</p>
+
+        
+
+        <div class="materi-visual" id="materi-pizza">
+
+            </div>
+
+
+
+        <div style="background: var(--accent); padding: 20px; border-radius: 20px; border: 2px dashed var(--dark);">
+
+            <h3>Aturan Membandingkan:</h3>
+
+            <p>Semakin <b>BESAR</b> angka bawah (penyebut), semakin <b>KECIL</b> potongan pecahannya.</p>
+
+            <p style="text-align:center; font-weight:bold; font-size: 24px;">1/2 > 1/4 > 1/8</p>
+
+        </div>
+
+    </div>
+
+
+
+    <div id="section-game" class="content-section">
+
+        <button class="btn-back" onclick="goToMenu()">⬅ Kembali</button>
+
+        <h2 style="text-align:center">Siapa Lebih Kenyang?</h2>
+
+        <p style="text-align:center">Klik pada pizza yang potongannya <b>LEBIH BESAR</b>!</p>
+
+        <div class="game-display">
+
+            <div id="game-left" onclick="checkGame(0)" style="cursor:pointer"></div>
+
+            <div id="game-right" onclick="checkGame(1)" style="cursor:pointer"></div>
+
+        </div>
+
+        <p style="text-align:center; font-size: 20px;">Skor Game: <span id="game-score">0</span></p>
+
+    </div>
+
+
+
+    <div id="section-kuis" class="content-section">
+
+        <button class="btn-back" onclick="goToMenu()">⬅ Kembali</button>
+
+        <div id="progress-bar"><div id="progress-fill"></div></div>
+
+        <div id="quiz-container">
+
+            <h3 id="quiz-question"></h3>
+
+            <div id="quiz-visual" style="text-align:center; margin: 20px 0;"></div>
+
+            <div id="quiz-options"></div>
+
+        </div>
+
+        <div id="quiz-result" style="display:none; text-align:center;">
+
+            <h2>Selesai! 🎉</h2>
+
+            <h1 id="final-score" style="font-size: 60px; color: var(--primary);"></h1>
+
+            <button class="btn-start" onclick="goToMenu()">Menu Utama</button>
+
+        </div>
+
+    </div>
+
+
+
+    <script>
+
+        // Fungsi Gambar Pizza SVG yang Akurat
+
+        function createPizzaSVG(numerator, denominator, color = "#ff6347") {
+
+            const angle = (360 / denominator);
+
+            const x = 50 + 40 * Math.cos((Math.PI/180) * (270 + angle));
+
+            const y = 50 + 40 * Math.sin((Math.PI/180) * (270 + angle));
+
+            const largeArcFlag = angle > 180 ? 1 : 0;
+
+
+
+            return `
+
+                <svg width="150" height="150" viewBox="0 0 100 100">
+
+                    <circle cx="50" cy="50" r="45" fill="#f4a460" stroke="#333" stroke-width="2"/>
+
+                    <path d="M 50 50 L 50 10 A 40 40 0 ${largeArcFlag} 1 ${x} ${y} Z" fill="${color}" stroke="#333" />
+
+                    ${denominator > 1 ? `<line x1="50" y1="50" x2="50" y2="10" stroke="#333" stroke-dasharray="2" />` : ''}
+
+                </svg>`;
+
+        }
+
+
+
+        // Navigasi
+
+        function goToMenu() {
+
+            document.getElementById('landing-page').style.display = 'none';
+
+            document.getElementById('main-menu').style.display = 'block';
+
+            document.querySelectorAll('.content-section').forEach(s => s.style.display = 'none');
+
+        }
+
+
+
+        function showSection(id) {
+
+            document.getElementById('main-menu').style.display = 'none';
+
+            document.getElementById('section-' + id).style.display = 'block';
+
+            if(id === 'materi') initMateri();
+
+            if(id === 'game') initGame();
+
+            if(id === 'kuis') initQuiz();
+
+        }
+
+
+
+        // Logika Materi
+
+        function initMateri() {
+
+            const container = document.getElementById('materi-pizza');
+
+            container.innerHTML = `
+
+                <div class="pizza-box">${createPizzaSVG(1, 2)}<p>1/2 (Setengah)</p></div>
+
+                <div class="pizza-box">${createPizzaSVG(1, 4)}<p>1/4 (Seperempat)</p></div>
+
+                <div class="pizza-box">${createPizzaSVG(1, 8, "#ffa500")}<p>1/8 (Seperdelapan)</p></div>
+
+            `;
+
+        }
+
+
+
+        // Logika Game
+
+        let scoreGame = 0;
+
+        let rightChoice = 0;
+
+        function initGame() {
+
+            const d1 = Math.floor(Math.random() * 8) + 2;
+
+            let d2 = Math.floor(Math.random() * 8) + 2;
+
+            while(d1 === d2) d2 = Math.floor(Math.random() * 8) + 2;
+
+
+
+            document.getElementById('game-left').innerHTML = createPizzaSVG(1, d1) + `<h3>1/${d1}</h3>`;
+
+            document.getElementById('game-right').innerHTML = createPizzaSVG(1, d2, "#4ECDC4") + `<h3>1/${d2}</h3>`;
+
+            rightChoice = (d1 < d2) ? 0 : 1;
+
+        }
+
+
+
+        function checkGame(choice) {
+
+            if(choice === rightChoice) {
+
+                scoreGame += 10;
+
+                alert("Benar! Nyum nyum! 🍕");
+
+            } else {
+
+                alert("Salah! Ingat, penyebut kecil = potongan besar.");
+
+            }
+
+            document.getElementById('game-score').innerText = scoreGame;
+
+            initGame();
+
+        }
+
+
+
+        // Logika Kuis
+
+        const questions = [
+
+            { q: "Manakah yang merupakan 1/2?", type: "visual", v: 2, a: ["1/2", "1/4", "1/8", "1/10"], c: 0 },
+
+            { q: "Mana yang lebih besar: 1/3 atau 1/6?", a: ["1/3", "1/6", "Sama", "Gak Tahu"], c: 0 },
+
+            { q: "Lengkapi tanda: 1/10 ... 1/5", a: [">", "<", "=", "Semua Salah"], c: 1 },
+
+            { q: "Satu pizza dipotong 4. Satu bagian disebut...", a: ["1/1", "1/4", "4/1", "1/2"], c: 1 },
+
+            { q: "Urutkan dari yang TERKECIL: 1/2, 1/10, 1/5", a: ["1/2, 1/5, 1/10", "1/10, 1/5, 1/2", "1/5, 1/2, 1/10", "Semua Salah"], c: 1 },
+
+            { q: "Pecahan dengan potongan paling kecil adalah...", a: ["1/2", "1/5", "1/20", "1/3"], c: 2 },
+
+            { q: "Tanda yang tepat: 1/8 ... 1/8", a: [">", "<", "=", "!"], c: 2 },
+
+            { q: "Satu per enam ditulis...", a: ["1/6", "6/1", "16", "61"], c: 0 },
+
+            { q: "Semakin besar penyebut, nilai pecahan satuan semakin...", a: ["Besar", "Kecil", "Tetap", "Hilang"], c: 1 },
+
+            { q: "Ibu bagi semangka jadi 8. Budi ambil 1. Budi dapat...", a: ["1/2", "1/4", "1/8", "1/1"], c: 2 }
+
+        ];
+
+
+
+        let curQ = 0;
+
+        let scoreQuiz = 0;
+
+
+
+        function initQuiz() {
+
+            curQ = 0; scoreQuiz = 0;
+
+            document.getElementById('quiz-container').style.display = 'block';
+
+            document.getElementById('quiz-result').style.display = 'none';
+
+            loadQuestion();
+
+        }
+
+
+
+        function loadQuestion() {
+
+            const data = questions[curQ];
+
+            document.getElementById('quiz-question').innerText = `Soal ${curQ + 1}: ${data.q}`;
+
+            document.getElementById('quiz-visual').innerHTML = data.type === "visual" ? createPizzaSVG(1, data.v) : "";
+
+            
+
+            const options = document.getElementById('quiz-options');
+
+            options.innerHTML = "";
+
+            data.a.forEach((opt, i) => {
+
+                const btn = document.createElement('button');
+
+                btn.className = "option-btn";
+
+                btn.innerText = opt;
+
+                btn.onclick = () => checkQuiz(i);
+
+                options.appendChild(btn);
+
+            });
+
+            document.getElementById('progress-fill').style.width = `${(curQ/10)*100}%`;
+
+        }
+
+
+
+        function checkQuiz(idx) {
+
+            if(idx === questions[curQ].c) scoreQuiz += 10;
+
+            curQ++;
+
+            if(curQ < 10) loadQuestion();
+
+            else finishQuiz();
+
+        }
+
+
+
+        function finishQuiz() {
+
+            document.getElementById('quiz-container').style.display = 'none';
+
+            document.getElementById('quiz-result').style.display = 'block';
+
+            document.getElementById('final-score').innerText = scoreQuiz;
+
+        }
+
+
+
+    </script>
+
+</body>
+
+</html>
